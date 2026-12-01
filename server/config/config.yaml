@@ -1,0 +1,43 @@
+server:
+  port: 8080
+  mode: debug
+
+mysql:
+  dsn: "root:root@tcp(127.0.0.1:3306)/ai_chat?charset=utf8mb4&parseTime=True&loc=Local"
+  maxOpenConns: 100
+  maxIdleConns: 20
+  connMaxLifetime: 1h
+
+redis:
+  addr: "127.0.0.1:6379"
+  password: ""
+  db: 0
+
+jwt:
+  secret: "local-development-secret-change-in-production"
+  expire: 24h
+  refreshExpire: 168h
+
+llm:
+  timeout: 120s
+  contextWindow: 20
+  singleflight: true
+
+sms:
+  debugCode: "123456"
+  provider: "log"
+
+admin:
+  phones:
+    - "13800138000"
+
+wechat:
+  appid: ""
+  secret: ""
+  mock: true
+
+rateLimit:
+  chatPerMinute: 20
+
+log:
+  level: "info"

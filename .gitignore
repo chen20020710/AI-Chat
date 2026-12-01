@@ -1,0 +1,39 @@
+# ====== 构建产物 ======
+AI_CHAT_UI/dist/
+AI_CHAT_UI/unpackage/
+server/bin/
+*.exe
+
+# ====== 依赖 ======
+AI_CHAT_UI/node_modules/
+
+# ====== IDE ======
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ====== 系统 ======
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ====== 本地配置（含密钥）======
+server/config/config.local.yaml
+AI_CHAT_UI/.env.local
+
+# ====== Trae 内部 ======
+.trae/
+
+# ====== 临时测试脚本 ======
+*.py
+
+# ====== 日志 ======
+*.log
+
+# ====== 备份 ======
+*.bak
+*.orig
+
+# ====== 临时数据 ======
+deploy.sh

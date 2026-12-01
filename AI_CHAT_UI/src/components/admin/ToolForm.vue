@@ -195,7 +195,7 @@ const configExamples: Record<ToolPlugin['type'], string> = {
     mcpServers: {
       'web-search': {
         type: 'streamable_http',
-        url: 'http://10.10.4.226:3000/mcp',
+        url: 'https://example.com/mcp',
       },
     },
     allowPrivateNetwork: true,

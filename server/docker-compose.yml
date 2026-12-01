@@ -1,9 +1,11 @@
+# Standalone server dev stack (port 3306 / 6379 host-mapped).
+# For production use the root docker-compose.yml with env vars.
 services:
   mysql:
     image: mysql:8.0
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
       MYSQL_DATABASE: ai_chat
       TZ: Asia/Shanghai
     ports:
@@ -12,7 +14,7 @@ services:
       - mysql-data:/var/lib/mysql
     command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root}"]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -40,9 +42,9 @@ services:
         condition: service_healthy
     environment:
       AI_CHAT_SERVER_MODE: release
-      AI_CHAT_MYSQL_DSN: "root:root@tcp(mysql:3306)/ai_chat?charset=utf8mb4&parseTime=True&loc=Local"
+      AI_CHAT_MYSQL_DSN: "root:${MYSQL_ROOT_PASSWORD:-root}@tcp(mysql:3306)/ai_chat?charset=utf8mb4&parseTime=True&loc=Local"
       AI_CHAT_REDIS_ADDR: redis:6379
-      AI_CHAT_JWT_SECRET: "docker-development-secret-change-in-production"
+      AI_CHAT_JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me}
       DEEPSEEK_API_KEY: "${DEEPSEEK_API_KEY:-}"
       TZ: Asia/Shanghai
     ports:

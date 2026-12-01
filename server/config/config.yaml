@@ -1,9 +1,13 @@
+# Server template config. Override values via env vars at runtime;
+# do NOT commit real credentials to this file.
+# Environment variable prefix: AI_CHAT_ (e.g. AI_CHAT_MYSQL_DSN).
+
 server:
   port: 8080
   mode: debug
 
 mysql:
-  dsn: "root:root@tcp(127.0.0.1:3306)/ai_chat?charset=utf8mb4&parseTime=True&loc=Local"
+  dsn: "root:${MYSQL_ROOT_PASSWORD:-root}@tcp(127.0.0.1:3306)/ai_chat?charset=utf8mb4&parseTime=True&loc=Local"
   maxOpenConns: 100
   maxIdleConns: 20
   connMaxLifetime: 1h
@@ -14,7 +18,7 @@ redis:
   db: 0
 
 jwt:
-  secret: "local-development-secret-change-in-production"
+  secret: "${JWT_SECRET:-dev-only-secret-change-me-in-production}"
   expire: 24h
   refreshExpire: 168h
 
